@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Gallery</title>
+    <style>
+        /* تنسيق الـ div الكبير */
+        #image {
+            width: 400px;
+            height: 300px;
+            border: 2px solid #333;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 300px; /* لمحاذاة النص عموديًا */
+            background-size: cover; /* لتغطية الـ div بالكامل بالصورة */
+            background-position: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* تنسيق الصور الصغيرة */
+        .small-image {
+            width: 100px;
+            height: 75px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- div الصورة الكبيرة -->
+    <div id="image">Hover over an image below to display here.</div>
+
+    <!-- الصور الصغيرة -->
+     <img src="img1.jpg" alt="Image 1 Description" class="small-image" onmouseover="upDate(this)" onmouseout="undo()">
+    <img src="img2.jpg" alt="Image 2 Description" class="small-image" onmouseover="upDate(this)" onmouseout="undo()">
+    <img src="img3.jpg" alt="Image 3 Description" class="small-image" onmouseover="upDate(this)" onmouseout="undo()">
+
+
+    <script>
+        // عند مرور الماوس على الصورة الصغيرة
+        function upDate(previewPic) {
+            console.log("Mouse over triggered");
+            console.log("Alt: " + previewPic.alt);
+            console.log("Src: " + previewPic.src);
+
+            // تغيير النص في الـ div
+            document.getElementById('image').innerHTML = previewPic.alt;
+
+            // تغيير الخلفية لتكون نفس الصورة
+            document.getElementById('image').style.backgroundImage = "url('" + previewPic.src + "')";
+        }
+
+        // عند إزالة الماوس
+        function undo() {
+            document.getElementById('image').innerHTML = "Hover over an image below to display here.";
+            document.getElementById('image').style.backgroundImage = "url('')";
+        }
+    </script>
+
+</body>
+</html>
